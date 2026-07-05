@@ -10,11 +10,6 @@ Este paquete fue publicado por [Noesis SpA](https://blindata.cl) como medida def
 
 Al importarlo, lanza `NotImplementedError` inmediatamente con instrucciones para llegar al paquete correcto.
 
-```python
->>> import blindata_pro
-NotImplementedError: Este nombre de paquete está reservado por Noesis SpA...
-```
-
 ## ¿Buscas la librería real?
 
 - **Community (open source, gratuito):**
@@ -22,11 +17,11 @@ NotImplementedError: Este nombre de paquete está reservado por Noesis SpA...
   pip install blindata
   ```
 - **Documentación:** https://github.com/inostroza-Daniela/blindata
-- **SaaS oficial y features avanzadas:** https://blindata.cl
+- **SaaS oficial:** https://blindata.cl
 
 ## Reporte de seguridad
 
-Si encuentras que este paquete fue comprometido o publica código no autorizado, reporta a: **security@blindata.cl** (o vía formulario en blindata.cl)
+Si detectas que este paquete fue comprometido, reporta a: **security@blindata.cl**
 
 ---
 

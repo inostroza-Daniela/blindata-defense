@@ -1,0 +1,74 @@
+name: Publish blindata-community
+
+# Este workflow publica el placeholder blindata-community a PyPI usando
+# Trusted Publishing (OIDC). NO usa tokens de PyPI.
+# Se dispara manualmente desde la interfaz de GitHub Actions.
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Escribe "PUBLISH-blindata-community" para confirmar'
+        required: true
+        type: string
+
+permissions:
+  id-token: write   # obligatorio para Trusted Publishing
+  contents: read
+
+jobs:
+  guard:
+    name: Confirmar intención
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar confirmación exacta
+        run: |
+          EXPECTED="PUBLISH-blindata-community"
+          if [ "${{ inputs.confirm }}" != "$EXPECTED" ]; then
+            echo "❌ Confirmación inválida."
+            echo "   Recibido: ${{ inputs.confirm }}"
+            echo "   Esperado: $EXPECTED"
+            exit 1
+          fi
+          echo "✅ Confirmación válida para blindata-community"
+
+  build-and-publish:
+    name: Build y publish blindata-community
+    needs: guard
+    runs-on: ubuntu-latest
+
+    environment:
+      name: pypi-blindata-community
+      url: https://pypi.org/project/blindata-community/
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar herramientas de build
+        run: python -m pip install --upgrade build
+
+      - name: Regenerar paquete desde template
+        run: python scripts/generate_packages.py
+
+      - name: Build del paquete blindata-community
+        run: |
+          cd "packages/blindata-community"
+          python -m build
+
+      - name: Verificar artefactos construidos
+        run: |
+          echo "Contenido de packages/blindata-community/dist/:"
+          ls -la "packages/blindata-community/dist/"
+
+      - name: Publish a PyPI vía Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: packages/blindata-community/dist/
+          verify-metadata: true
+          skip-existing: false

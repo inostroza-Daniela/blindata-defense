@@ -4,14 +4,12 @@ __pycache__/
 *.egg-info/
 dist/
 build/
-dist-all/
-packages/blindata-*/
-packages/blindatapro/
-packages/blindata_pro/
 .venv/
 venv/
 .DS_Store
 
 # Los subdirectorios de paquetes se generan automáticamente vía
 # scripts/generate_packages.py — no versionarlos.
-# Solo versionamos los templates (_placeholder_*.py, etc.)
+packages/blindata-*/
+packages/blindata_*/
+packages/blindatapro/

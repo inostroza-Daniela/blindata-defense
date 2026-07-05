@@ -2,10 +2,8 @@
 """
 Genera los 9 paquetes placeholder a partir de templates.
 
-Ejecutar desde la raíz del repo blindata-defense:
+Ejecutar desde la raíz del repo:
     python scripts/generate_packages.py
-
-Esto crea packages/<nombre>/ con pyproject.toml, __init__.py, LICENSE, README.
 """
 
 import shutil
@@ -17,7 +15,7 @@ PACKAGES = [
     # (nombre_pypi, nombre_modulo_python)
     ("blindata-pro",           "blindata_pro"),
     ("blindata-cl",            "blindata_cl"),
-    ("blindata_pro",           "blindata_pro_alt"),   # variante con underscore como nombre PyPI
+    ("blindata_pro",           "blindata_pro_alt"),
     ("blindatapro",            "blindatapro"),
     ("blindata-community",     "blindata_community"),
     ("blindata-starter",       "blindata_starter"),
@@ -75,25 +73,17 @@ def generate_package(pypi_name: str, module_name: str) -> None:
     pkg_dir = PACKAGES_DIR / pypi_name
     module_dir = pkg_dir / module_name
 
-    # Limpieza previa por si se regenera
     if pkg_dir.exists():
         shutil.rmtree(pkg_dir)
 
     pkg_dir.mkdir(parents=True)
     module_dir.mkdir()
 
-    # 1. pyproject.toml — metadata mínima y defensiva
     (pkg_dir / "pyproject.toml").write_text(
         render_pyproject(pypi_name, module_name), encoding="utf-8"
     )
-
-    # 2. Módulo Python — placeholder con NotImplementedError inmediato
     shutil.copy(PACKAGES_DIR / "_placeholder_init.py", module_dir / "__init__.py")
-
-    # 3. LICENSE propietaria explícita
     shutil.copy(PACKAGES_DIR / "_placeholder_LICENSE.txt", pkg_dir / "LICENSE")
-
-    # 4. README público con justificación defensiva transparente
     shutil.copy(PACKAGES_DIR / "_placeholder_README.md", pkg_dir / "README.md")
 
     print(f"✓ Generado: {pypi_name} → {pkg_dir}")
