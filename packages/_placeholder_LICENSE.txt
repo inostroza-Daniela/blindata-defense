@@ -1,0 +1,19 @@
+Copyright (c) 2026 Noesis SpA
+
+Todos los derechos reservados.
+
+Este paquete es una reserva de nombre publicada por Noesis SpA con el
+único propósito de prevenir dependency confusion attacks contra la
+infraestructura del SaaS oficial de Blindata (https://blindata.cl).
+
+NO se otorga licencia para:
+- Uso comercial
+- Redistribución
+- Modificación
+- Uso privado en cualquier producto derivado
+
+El nombre "blindata" y sus variantes en el ecosistema PyPI están
+reservados por Noesis SpA. Cualquier uso no autorizado será
+perseguido conforme a la legislación aplicable.
+
+Para consultas: https://blindata.cl
