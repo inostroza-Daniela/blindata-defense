@@ -75,7 +75,7 @@ Ver [`.github/workflows/`](.github/workflows/) y [`SECURITY.md`](SECURITY.md).
 
 ## Reporte de seguridad
 
-Si detectas que uno de estos placeholders fue comprometido, publica código no autorizado, o tienes conocimiento de una variante no cubierta, reporta a: **security@blindata.cl**
+Si detectas que uno de estos placeholders fue comprometido, publica código no autorizado, o tienes conocimiento de una variante no cubierta, reporta a: **daniela.nostroza.mancilla@gmail.com**
 
 ---
 
